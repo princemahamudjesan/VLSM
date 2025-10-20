@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VLSM IP Calculation Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <img src="ip-logo.png" alt="IP logo" class="logo" onerror="this.style.display='none'">
+      <div class="title">VLSM IP Calculation Tool</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Section -->
+    <section class="card">
+      <h2 class="card-title">Input Configuration</h2>
+
+      <label class="label">Enter Base IP Address</label>
+      <input id="baseIp" type="text" class="input" value="192.168.10.10" placeholder="e.g. 192.168.10.10">
+
+      <div class="dept-area">
+        <div class="dept-head">
+          <div class="col name-col">Department Name</div>
+          <div class="col count-col">PC/IP Count</div>
+          <div class="col action-col"></div>
+        </div>
+
+        <div id="departmentsContainer" class="dept-list">
+          <!-- department rows injected here -->
+        </div>
+
+        <div class="controls">
+          <button id="addRowBtn" class="btn primary">+ Add Department</button>
+          <button id="generateBtn" class="btn success">Generate Subnet Table</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="card hidden">
+      <div class="results-header">
+        <h2 class="card-title">VLSM Calculation Results</h2>
+        <div>
+          <button id="toggleDetails" class="btn small">Show Calculation Details</button>
+          <button id="downloadBtn" class="btn small">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="resultTable" class="result-table">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Subnet Mask</th>
+              <th>Network IP</th>
+              <th>1st Valid IP</th>
+              <th>Last Valid IP</th>
+              <th>Broadcast IP</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody">
+            <!-- rows inserted by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hidden calculation details -->
+    <section id="detailsSection" class="card hidden">
+      <h3 class="card-title">Calculation Details</h3>
+      <div id="detailsContainer" class="details-container">
+        <!-- detailed steps injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Made by Prince Mahamud @ 2025</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
